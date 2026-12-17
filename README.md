@@ -2,7 +2,7 @@
 
 ![Tela do AudioVault tocando Exagerado, do Cazuza](print.webp)
 
-O projeto nasceu como um desafio do curso de Java da Alura: uma simulação no console com músicas e podcasts para treinar herança e polimorfismo. Depois eu quis transformar em algo que desse para usar de verdade, e ele virou este app web com back-end em Java.
+O projeto nasceu como um desafio do curso de Java da Alura: uma simulação no console com músicas para treinar herança e polimorfismo. Depois eu quis transformar em algo que desse para usar de verdade, e ele virou este app web com back-end em Java.
 
 ## O que dá para fazer
 
