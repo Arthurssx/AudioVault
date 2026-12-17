@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <clipPath id="recorte-sol"><circle cx="100" cy="100" r="74"/></clipPath>
+  <rect width="200" height="200" fill="#231548"/>
+  <g clip-path="url(#recorte-sol)">
+    <rect x="20" y="24" width="160" height="46" fill="#FFD319"/>
+    <rect x="20" y="70" width="160" height="26" fill="#FF901F"/>
+    <rect x="20" y="100" width="160" height="20" fill="#FF5722"/>
+    <rect x="20" y="126" width="160" height="16" fill="#FF2975"/>
+    <rect x="20" y="151" width="160" height="23" fill="#8C1EFF"/>
+  </g>
+</svg>

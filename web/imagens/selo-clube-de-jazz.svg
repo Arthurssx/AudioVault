@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#F2B8A8"/>
+  <g fill="none" stroke="#7A2645">
+    <circle cx="100" cy="100" r="91" stroke-width="2"/>
+    <circle cx="100" cy="100" r="84" stroke-width="5"/>
+    <circle cx="100" cy="100" r="77" stroke-width="2"/>
+    <circle cx="100" cy="100" r="33" stroke-width="2"/>
+  </g>
+  <circle cx="100" cy="100" r="26" fill="#7FD1C7"/>
+  <path stroke="#B23A5B" stroke-width="4" d="M26 100H62M138 100H174"/>
+  <text x="100" y="56" text-anchor="middle" font-family="Impact, sans-serif" font-size="22" fill="#7A2645">LADO A</text>
+  <text x="100" y="160" text-anchor="middle" font-family="Impact, sans-serif" font-size="22" fill="#7A2645">33 RPM</text>
+</svg>

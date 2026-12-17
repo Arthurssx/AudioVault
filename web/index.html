@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="synthwave">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Uma vitrola no navegador: busque uma música e dê o play.">
+  <title>AudioVault</title>
+
+  <link rel="icon" href="imagens/favicon.svg">
+  <link rel="stylesheet" href="css/temas.css">
+  <link rel="stylesheet" href="css/estilo.css">
+
+  <script src="js/tema-salvo.js"></script>
+  <script src="js/app.js" type="module"></script>
+</head>
+
+<body data-tocando="nao">
+
+  <!-- Topo -->
+  <header class="topo">
+    <h1 class="marca">AudioVault</h1>
+
+    <!-- Busca -->
+    <form id="form-busca" class="busca" role="search">
+      <label class="so-leitor" for="campo-busca">Buscar música ou artista</label>
+      <input id="campo-busca" type="search" placeholder="Música ou artista" maxlength="100" autocomplete="off">
+
+      <label class="so-leitor" for="fonte">Tipo de música</label>
+      <select id="fonte">
+        <option value="audius">Completas</option>
+        <option value="itunes">Famosas</option>
+      </select>
+
+      <button class="botao-icone" type="submit" aria-label="Buscar">
+        <svg>
+          <use href="imagens/icones.svg#buscar" />
+        </svg>
+      </button>
+    </form>
+
+    <!-- Temas -->
+    <div class="tema">
+      <button id="botao-tema" type="button" aria-expanded="false" aria-controls="menu-temas">
+        <span class="amostra"></span>
+        Tema
+      </button>
+
+      <fieldset id="menu-temas" hidden>
+        <legend class="so-leitor">Tema de cores</legend>
+        <label><input type="radio" name="tema" value="synthwave" checked> <span
+            class="amostra amostra-synthwave"></span> Synthwave</label>
+        <label><input type="radio" name="tema" value="mare"> <span class="amostra amostra-mare"></span> Maré</label>
+        <label><input type="radio" name="tema" value="jazz"> <span class="amostra amostra-jazz"></span> Jazz</label>
+        <label><input type="radio" name="tema" value="clube-de-jazz"> <span
+            class="amostra amostra-clube-de-jazz"></span> Clube de jazz</label>
+      </fieldset>
+    </div>
+  </header>
+
+  <main class="corpo">
+
+    <!-- Vitrola -->
+    <section class="palco" aria-label="Tocando agora">
+      <div class="cena">
+        <div id="vitrola" data-estado="vazia">
+
+          <!-- Disco -->
+          <div id="disco">
+            <div class="rotulo">
+              <img id="capa-disco" alt="" hidden>
+            </div>
+            <span class="furo"></span>
+          </div>
+
+          <!-- Brilho do disco -->
+          <svg class="reflexo" viewBox="0 0 1000 1000" aria-hidden="true">
+            <circle cx="500" cy="500" r="462" pathLength="360" stroke-dasharray="34 146" />
+            <circle cx="500" cy="500" r="424" pathLength="360" stroke-dasharray="30 150" />
+            <circle cx="500" cy="500" r="386" pathLength="360" stroke-dasharray="36 144" />
+            <circle cx="500" cy="500" r="348" pathLength="360" stroke-dasharray="28 152" />
+            <circle cx="500" cy="500" r="310" pathLength="360" stroke-dasharray="32 148" />
+            <circle cx="500" cy="500" r="272" pathLength="360" stroke-dasharray="26 154" />
+          </svg>
+
+          <!-- Braço -->
+          <svg id="braco" viewBox="-100 -150 200 760" aria-hidden="true">
+            <circle class="braco-base" r="88" />
+            <g class="braco-haste">
+              <path class="braco-tubo" d="M0 -100V390Q0 432 -16 464L-26 486" />
+              <rect class="braco-peso" x="-27" y="-140" width="54" height="66" rx="5" />
+              <path class="braco-pega" d="M-14 500L16 513" />
+              <path class="braco-capsula" d="M-41 474L-9 488L-36 560L-66 547Z" />
+              <circle class="braco-eixo" r="34" />
+              <circle class="braco-pino" r="9" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Nome da música -->
+        <div class="ficha">
+          <h2 id="titulo-musica">Escolha um disco</h2>
+          <div class="ficha-linha">
+            <p id="artista-musica">Toque em uma faixa da lista</p>
+            <button id="botao-curtir" class="botao-icone" type="button" hidden>
+              <svg class="coracao">
+                <use href="imagens/icones.svg#coracao" />
+              </svg>
+            </button>
+            <a id="link-musica" target="_blank" rel="noopener noreferrer" hidden></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lista de músicas -->
+    <section class="estante" aria-labelledby="titulo-lista">
+      <div id="filtros">
+        <button class="filtro" type="button" data-busca="lo-fi">Lo-fi</button>
+        <button class="filtro" type="button" data-busca="rock">Rock</button>
+        <button class="filtro" type="button" data-busca="eletrônica">Eletrônica</button>
+        <button class="filtro" type="button" data-busca="jazz">Jazz</button>
+        <button class="filtro" type="button" data-busca="mpb brasil">MPB</button>
+        <button class="filtro" type="button">Curtidas</button>
+      </div>
+
+      <div class="cabecalho-lista">
+        <h2 id="titulo-lista">Lo-fi</h2>
+        <p id="estado-lista" role="status"></p>
+      </div>
+
+      <div class="rolagem">
+        <button id="tentar-novamente" type="button" hidden>Tentar de novo</button>
+        <ol id="lista-musicas"></ol>
+        <footer class="rodape">Músicas completas da Audius e prévias da iTunes</footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Player -->
+  <section class="player" aria-label="Player">
+    <span id="titulo-player"></span>
+
+    <div class="player-controles">
+      <button id="botao-anterior" class="botao-icone" type="button" aria-label="Anterior">
+        <svg>
+          <use href="imagens/icones.svg#anterior" />
+        </svg>
+      </button>
+      <button id="botao-tocar" type="button" aria-label="Tocar">
+        <svg class="icone-tocar">
+          <use href="imagens/icones.svg#tocar" />
+        </svg>
+        <svg class="icone-pausar">
+          <use href="imagens/icones.svg#pausar" />
+        </svg>
+      </button>
+      <button id="botao-proxima" class="botao-icone" type="button" aria-label="Próxima">
+        <svg>
+          <use href="imagens/icones.svg#proxima" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="player-progresso">
+      <span id="tempo-atual">0:00</span>
+      <input id="progresso" type="range" min="0" max="100" step="0.1" value="0" aria-label="Posição na música">
+      <span id="tempo-total">0:00</span>
+    </div>
+
+    <div class="player-volume">
+      <button id="botao-mudo" class="botao-icone" type="button" aria-pressed="false" aria-label="Silenciar">
+        <svg class="icone-som">
+          <use href="imagens/icones.svg#som" />
+        </svg>
+        <svg class="icone-sem-som">
+          <use href="imagens/icones.svg#sem-som" />
+        </svg>
+      </button>
+      <input id="volume" type="range" min="0" max="100" value="80" aria-label="Volume">
+    </div>
+
+    <p id="aviso" role="status"></p>
+    <audio id="audio"></audio>
+  </section>
+
+  <!-- Modelo de cada música da lista -->
+  <template id="modelo-musica">
+    <li class="musica">
+      <button class="musica-tocar" type="button">
+        <img class="musica-capa" alt="" loading="lazy">
+        <span class="musica-titulo"></span>
+        <span class="musica-artista"></span>
+      </button>
+      <span class="barras"><i></i><i></i><i></i><i></i></span>
+      <span class="musica-duracao"></span>
+      <button class="musica-curtir botao-icone" type="button">
+        <svg class="coracao">
+          <use href="imagens/icones.svg#coracao" />
+        </svg>
+      </button>
+    </li>
+  </template>
+
+</body>
+
+</html>

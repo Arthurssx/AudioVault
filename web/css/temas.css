@@ -1,0 +1,89 @@
+/* Cores de cada tema */
+
+html[data-tema="synthwave"],
+.amostra-synthwave {
+  --fundo: #190E36;
+  --painel: #231548;
+  --texto: #FFF3E6;
+  --apagado: #B9A9DC;
+  --linha: #43306F;
+
+  --destaque: #FF2975;
+  --sobre-destaque: #190E36;
+  --realce: #FFD319;
+
+  --disco: #0D0620;
+  --sulco: #3A2470;
+
+  --barra: #231548;
+  --barra-texto: #FFF3E6;
+  --barra-linha: #43306F;
+
+  --selo: url("../imagens/selo-synthwave.svg");
+}
+
+html[data-tema="mare"],
+.amostra-mare {
+  --fundo: #1B365D;
+  --painel: #14294A;
+  --texto: #F1F5F9;
+  --apagado: #B0C1D6;
+  --linha: #3A557D;
+
+  --destaque: #DC2626;
+  --sobre-destaque: #FFFFFF;
+  --realce: #38BDF8;
+
+  --disco: #0A1526;
+  --sulco: #334155;
+
+  --barra: #F1F5F9;
+  --barra-texto: #1B365D;
+  --barra-linha: #C3CEDB;
+
+  --selo: url("../imagens/selo-mare.svg");
+}
+
+html[data-tema="jazz"],
+.amostra-jazz {
+  --fundo: #0F172A;
+  --painel: #182238;
+  --texto: #F8F5F0;
+  --apagado: #B4B5BC;
+  --linha: #303A50;
+
+  --destaque: #D97706;
+  --sobre-destaque: #0F172A;
+  --realce: #F0A040;
+
+  --disco: #070B16;
+  --sulco: #2B354A;
+
+  --barra: #451A03;
+  --barra-texto: #F8F5F0;
+  --barra-linha: #74482F;
+
+  --selo: url("../imagens/selo-jazz.svg");
+}
+
+html[data-tema="clube-de-jazz"],
+.amostra-clube-de-jazz {
+  --fundo: #2A0F1B;
+  --painel: #381626;
+  --texto: #FBEDEA;
+  --apagado: #CFA5AE;
+  --linha: #572C3D;
+
+  --destaque: #7FD1C7;
+  --sobre-destaque: #2A0F1B;
+  --realce: #7FD1C7;
+
+  --disco: #150509;
+  --sulco: #4A2131;
+
+  --barra: #381626;
+  --barra-texto: #FBEDEA;
+  --barra-linha: #572C3D;
+
+  --selo: url("../imagens/selo-clube-de-jazz.svg");
+}

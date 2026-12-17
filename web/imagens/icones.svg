@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="buscar" viewBox="0 0 24 24">
+    <path d="M17 10.5a6.5 6.5 0 1 1-13 0a6.5 6.5 0 1 1 13 0M15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="2"/>
+  </symbol>
+  <symbol id="coracao" viewBox="0 0 24 24">
+    <path d="M12 20.5 4.2 12.6a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1Z"/>
+  </symbol>
+  <symbol id="anterior" viewBox="0 0 24 24">
+    <path d="M5 5h2.5v14H5zM20 5v14L9 12z" fill="currentColor"/>
+  </symbol>
+  <symbol id="proxima" viewBox="0 0 24 24">
+    <path d="M16.5 5H19v14h-2.5zM4 5v14l11-7z" fill="currentColor"/>
+  </symbol>
+  <symbol id="tocar" viewBox="0 0 24 24">
+    <path d="M7.5 4v16L20.5 12z" fill="currentColor"/>
+  </symbol>
+  <symbol id="pausar" viewBox="0 0 24 24">
+    <path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z" fill="currentColor"/>
+  </symbol>
+  <symbol id="som" viewBox="0 0 24 24">
+    <path d="M3 9v6h4l5 4.5v-15L7 9z" fill="currentColor"/>
+    <path d="M15.5 8.5a5 5 0 0 1 0 7M18 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2"/>
+  </symbol>
+  <symbol id="sem-som" viewBox="0 0 24 24">
+    <path d="M3 9v6h4l5 4.5v-15L7 9z" fill="currentColor"/>
+    <path d="m15.5 9 6 6M21.5 9l-6 6" fill="none" stroke="currentColor" stroke-width="2"/>
+  </symbol>
+</svg>
