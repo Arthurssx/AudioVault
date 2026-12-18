@@ -5,13 +5,13 @@ import br.com.Arthurssx.modelos.Musica;
 import java.util.ArrayList;
 import java.util.List;
 
-// Prévias de 30 segundos de músicas famosas
+// Prévias da iTunes
 public class ClienteItunes implements FonteDeMusicas {
     private static final String ENDERECO = "https://itunes.apple.com";
 
     private final ConsultaJson consulta = new ConsultaJson();
 
-    // Formato do JSON da iTunes
+    // JSON da iTunes
     private record Resposta(List<Faixa> results) {
     }
 
@@ -51,7 +51,7 @@ public class ClienteItunes implements FonteDeMusicas {
     }
 
     private Musica converter(Faixa faixa) {
-        // Troca a capa pequena pela grande
+        // Capa maior
         String capa = faixa.artworkUrl100() == null ? null : faixa.artworkUrl100().replace("100x100bb", "600x600bb");
         return new Musica("itunes-" + faixa.trackId(), faixa.trackName(), faixa.artistName(),
                 faixa.trackTimeMillis() / 1000, capa, faixa.previewUrl(), faixa.trackViewUrl(), false);

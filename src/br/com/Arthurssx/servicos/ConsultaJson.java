@@ -12,7 +12,7 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 
-// Faz a requisição e transforma o JSON em objeto
+// Faz a requisição e lê o JSON
 class ConsultaJson {
     private final HttpClient client = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(5))
@@ -20,7 +20,6 @@ class ConsultaJson {
             .build();
     private final Gson gson = new Gson();
 
-    // Devolve null se a fonte disser que não encontrou
     <T> T buscar(String endereco, Class<T> tipo) {
         HttpRequest request = HttpRequest.newBuilder(URI.create(endereco))
                 .timeout(Duration.ofSeconds(10))

@@ -9,13 +9,13 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-// Escolhe a fonte e guarda as últimas buscas
+// Busca nas fontes e guarda as últimas buscas
 public class Catalogo {
     private static final int LIMITE_DE_BUSCAS = 50;
 
-    // Músicas que não aparecem nas buscas
+    // Músicas escondidas
     private static final Set<String> ESCONDIDAS = Set.of(
-            "itunes-1443845526"); // Mas, Que Nada! - Jorge Ben Jor
+            "itunes-1443845526"); // Mas Que Nada do Jorge Ben Jor
 
     private final Map<String, FonteDeMusicas> fontes = Map.of(
             "audius", new ClienteAudius(),
@@ -41,7 +41,7 @@ public class Catalogo {
         return musicas;
     }
 
-    // O id tem o nome da fonte na frente, como "audius-YmJWK"
+    // Procura uma música pelo id
     public Musica buscarPorId(String id) {
         synchronized (buscas) {
             for (List<Musica> musicas : buscas.values()) {

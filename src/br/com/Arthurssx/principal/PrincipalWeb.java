@@ -12,7 +12,7 @@ import java.nio.file.Path;
 // Liga o AudioVault
 public class PrincipalWeb {
     public static void main(String[] args) throws IOException {
-        // Funciona abrindo a pasta AudioVault ou a Projeto AudioVault
+        // Acha a pasta do projeto
         Path projeto = Path.of("");
         if (!Files.isDirectory(projeto.resolve("web"))) {
             projeto = Path.of("Projeto AudioVault");

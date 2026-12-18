@@ -6,14 +6,14 @@ import com.google.gson.annotations.SerializedName;
 import java.util.ArrayList;
 import java.util.List;
 
-// Músicas completas de artistas independentes
+// Músicas completas da Audius
 public class ClienteAudius implements FonteDeMusicas {
     private static final String ENDERECO = "https://api.audius.co/v1/tracks/";
     private static final String APP = "app_name=AudioVault";
 
     private final ConsultaJson consulta = new ConsultaJson();
 
-    // Formato do JSON da Audius
+    // JSON da Audius
     private record RespostaBusca(List<Faixa> data) {
     }
 

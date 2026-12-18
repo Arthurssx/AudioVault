@@ -224,7 +224,7 @@ button {
   padding: 1.25rem var(--margem) 0;
 }
 
-/* Disco e nome da música */
+/* Disco e nome */
 .cena {
   --diametro: min(64vw, 34svh);
   --letra: clamp(2.5rem, var(--diametro) * 0.19, 9rem);
@@ -711,7 +711,7 @@ input[type="range"]:focus-visible {
   outline-offset: -4px;
 }
 
-/* Chrome, Edge e Safari */
+/* Chrome e Safari */
 input[type="range"]::-webkit-slider-runnable-track {
   height: 4px;
   background: var(--faixa);

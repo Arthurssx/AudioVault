@@ -1,4 +1,4 @@
-// Player: fila, áudio e controles
+// Player de música
 
 import { lerPreferencia, salvarPreferencia } from "./preferencias.js";
 import { formatarTempo } from "./tempo.js";
@@ -21,7 +21,7 @@ const volume = document.querySelector("#volume");
 let fila = [];
 let posicao = -1;
 let arrastando = false;
-let avisos; // funções do app.js
+let avisos; // funções do app
 
 export function iniciarPlayer(avisosDoApp) {
   avisos = avisosDoApp;
@@ -83,7 +83,7 @@ function tocar() {
   if (audio.error) {
     audio.load();
   }
-  // Falha de verdade cai no evento "error"
+  // Erros ficam no evento de erro
   audio.play().catch(() => {});
 }
 
@@ -129,7 +129,7 @@ function ligarProgresso() {
   progresso.addEventListener("keydown", pularComTeclado);
 }
 
-// Vale 0 enquanto o áudio não carrega
+// Duração da música
 function duracao() {
   return Number.isFinite(audio.duration) ? audio.duration : 0;
 }
@@ -156,7 +156,7 @@ function segundosEscolhidos() {
   return (progresso.value / 100) * duracao();
 }
 
-// O áudio só muda quando solta a barra
+// Arrastar a barra
 function arrastar() {
   arrastando = true;
   mostrarTempos(segundosEscolhidos());
@@ -173,7 +173,7 @@ function soltar() {
   mostrarProgresso();
 }
 
-// Setas do teclado pulam 5 segundos
+// Setas do teclado
 function pularComTeclado(evento) {
   const pulo = PULO_DO_TECLADO[evento.key];
   if (!pulo) {
@@ -229,7 +229,7 @@ function mostrarMudo() {
   botaoMudo.setAttribute("aria-pressed", estaSemSom());
 }
 
-// Teclas de mídia do teclado
+// Teclas de mídia
 
 function ligarMediaSession() {
   if (!("mediaSession" in navigator)) {

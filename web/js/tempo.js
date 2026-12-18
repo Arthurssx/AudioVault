@@ -1,4 +1,4 @@
-// 187 segundos vira "3:07"
+// Mostra o tempo em minutos e segundos
 
 export function formatarTempo(segundos) {
   if (!Number.isFinite(segundos)) {

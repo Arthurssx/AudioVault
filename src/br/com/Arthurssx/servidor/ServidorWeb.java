@@ -12,11 +12,11 @@ import java.net.InetSocketAddress;
 import java.nio.file.Path;
 import java.util.concurrent.Executors;
 
-// Recebe as requisições do navegador
+// Servidor do app
 public class ServidorWeb {
     public static final int PORTA = 8080;
 
-    // De onde a página pode carregar arquivos
+    // Regras de segurança da página
     private static final String POLITICA_DE_CONTEUDO = "default-src 'self'; "
             + "img-src 'self' https:; "
             + "media-src https:; "
@@ -32,15 +32,15 @@ public class ServidorWeb {
     }
 
     public void iniciar() throws IOException {
-        // 127.0.0.1: só este computador acessa
+        // Só este computador acessa
         HttpServer servidor = HttpServer.create(new InetSocketAddress("127.0.0.1", PORTA), 0);
         servidor.createContext("/", this::atender);
-        // Atende várias requisições ao mesmo tempo
+        // Várias requisições ao mesmo tempo
         servidor.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
         servidor.start();
     }
 
-    // Toda requisição e todo erro passam por aqui
+    // Atende as requisições e trata os erros
     private void atender(HttpExchange troca) {
         try (troca) {
             definirCabecalhos(troca.getResponseHeaders());
@@ -56,7 +56,7 @@ public class ServidorWeb {
                 Resposta.erro(troca, 500, "Algo deu errado aqui no servidor.");
             }
         } catch (IOException e) {
-            // O navegador desistiu da requisição
+            // O navegador cancelou
         }
     }
 
@@ -70,7 +70,7 @@ public class ServidorWeb {
         }
     }
 
-    // Só aceita quem acessa pelo endereço do app
+    // Confere o endereço acessado
     private void conferirHost(HttpExchange troca) {
         String host = troca.getRequestHeaders().getFirst("Host");
         if (!("localhost:" + PORTA).equalsIgnoreCase(host) && !("127.0.0.1:" + PORTA).equals(host)) {

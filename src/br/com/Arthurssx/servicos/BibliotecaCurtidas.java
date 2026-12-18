@@ -15,11 +15,11 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-// Músicas curtidas, salvas em um arquivo JSON
+// Músicas curtidas salvas em arquivo
 public class BibliotecaCurtidas {
     private final Path arquivo;
     private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
-    private List<Musica> curtidas; // a mais recente vem primeiro
+    private List<Musica> curtidas;
 
     public BibliotecaCurtidas(Path arquivo) {
         this.arquivo = arquivo;
@@ -30,7 +30,7 @@ public class BibliotecaCurtidas {
         return new ArrayList<>(curtidas);
     }
 
-    // Devolve null se a música não estiver curtida
+    // Procura uma curtida
     public synchronized Musica buscarPorId(String id) {
         for (Musica musica : curtidas) {
             if (musica.id().equals(id)) {
@@ -56,7 +56,7 @@ public class BibliotecaCurtidas {
         }
     }
 
-    // Grava em um arquivo temporário e depois troca
+    // Salva no arquivo
     private void salvar(List<Musica> novaLista) {
         Path temporario = arquivo.resolveSibling(arquivo.getFileName() + ".tmp");
         try {
@@ -82,7 +82,7 @@ public class BibliotecaCurtidas {
         }
     }
 
-    // Tira da lista só o que estiver incompleto
+    // Tira as músicas incompletas
     private List<Musica> conferir(Musica[] salvas) {
         if (salvas == null) {
             throw new JsonParseException("Arquivo vazio");
@@ -100,7 +100,7 @@ public class BibliotecaCurtidas {
         return validas;
     }
 
-    // Guarda o arquivo com problema em vez de apagar
+    // Guarda uma cópia do arquivo com problema
     private void guardarCorrompido() {
         String data = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd-HHmmss"));
         Path copia = arquivo.resolveSibling("curtidas-corrompido-" + data + ".json");

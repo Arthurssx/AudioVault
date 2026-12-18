@@ -9,7 +9,7 @@ import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.util.Locale;
 
-// Entrega o HTML, o CSS, o JavaScript e as imagens
+// Entrega os arquivos da página
 class ArquivosEstaticos {
     private final Path raiz;
 
@@ -30,12 +30,12 @@ class ArquivosEstaticos {
         String nome = caminho.equals("/") ? "index.html" : caminho.substring(1);
         try {
             Path arquivo = raiz.resolve(nome).normalize();
-            // Não deixa sair da pasta web
+            // Só arquivos da pasta web
             if (arquivo.startsWith(raiz) && Files.isRegularFile(arquivo)) {
                 return arquivo;
             }
         } catch (InvalidPathException e) {
-            // Nome inválido: responde 404
+            // Nome inválido
         }
         throw new ErroHttpException(404, "Esse endereço não existe.");
     }

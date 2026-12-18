@@ -5,7 +5,7 @@ import { formatarTempo } from "./tempo.js";
 const SEM_CAPA = "imagens/favicon.svg";
 const LIMITE_TITULO = 38;
 const TITULO_LONGO = 22;
-// Final como "(Ao Vivo)" ou "[Remix]"
+// Parênteses no fim do título
 const COMPLEMENTO_NO_FIM = /(\s+[(\[][^()\[\]]*[)\]])+$/;
 
 const corpo = document.body;
@@ -25,7 +25,7 @@ const tentarNovamente = document.querySelector("#tentar-novamente");
 const lista = document.querySelector("#lista-musicas");
 const modelo = document.querySelector("#modelo-musica");
 
-let acoes; // funções do app.js
+let acoes; // funções do app
 
 export function iniciarTela(acoesDoApp) {
   acoes = acoesDoApp;
@@ -115,7 +115,7 @@ function criarItem(musica, curtida) {
   return item;
 }
 
-// Ignora o segundo clique de um clique duplo
+// Evita clique duplo
 function aoClicarUmaVez(botao, acao) {
   botao.addEventListener("click", (evento) => {
     if (evento.detail <= 1) {
@@ -131,7 +131,7 @@ function mostrarCapaNoDisco(endereco) {
   }
 }
 
-// Imagem menor para a lista
+// Capa pequena
 function capaPequena(endereco) {
   return endereco.replace("600x600bb", "200x200bb").replace("480x480", "150x150");
 }
@@ -150,7 +150,7 @@ export function mostrarNaVitrola(musica, curtida) {
   botaoCurtir.hidden = false;
 }
 
-// A classe "longo" diminui a letra
+// Título grande
 function mostrarTituloGrande(titulo) {
   const curto = encurtarTitulo(titulo);
   tituloMusica.textContent = curto;
@@ -168,7 +168,7 @@ function encurtarTitulo(titulo) {
   return `${limpo.slice(0, corte)}…`;
 }
 
-// O CSS usa isso para girar o disco e mover o braço
+// Disco girando ou parado
 export function mostrarTocando(tocando) {
   vitrola.dataset.estado = tocando ? "tocando" : "pausada";
   corpo.dataset.tocando = tocando ? "sim" : "nao";
@@ -182,7 +182,7 @@ function prepararCurtir(botao, musica, curtida) {
   botao.setAttribute("aria-pressed", curtida);
 }
 
-// Atualiza a lista e a vitrola juntas
+// Atualiza todos os corações
 export function marcarCurtida(id, curtida) {
   for (const botao of document.querySelectorAll(`[data-curtir="${id}"]`)) {
     botao.setAttribute("aria-pressed", curtida);

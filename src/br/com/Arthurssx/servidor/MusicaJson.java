@@ -2,7 +2,7 @@ package br.com.Arthurssx.servidor;
 
 import br.com.Arthurssx.modelos.Musica;
 
-// Música no formato que a página recebe
+// Música enviada para a página
 record MusicaJson(String id, String titulo, String artista, long duracao, String capaUrl,
                   String audioUrl, String link, boolean completa, boolean curtida) {
 

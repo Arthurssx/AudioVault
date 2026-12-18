@@ -1,6 +1,6 @@
 package br.com.Arthurssx.servicos;
 
-// Quando a Audius ou a iTunes não respondem
+// Erro na Audius ou na iTunes
 public class FonteException extends RuntimeException {
     public FonteException(String mensagem) {
         super(mensagem);

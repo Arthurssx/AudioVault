@@ -1,6 +1,6 @@
 package br.com.Arthurssx.servidor;
 
-// Erro com uma mensagem para o usuário
+// Erro mostrado para o usuário
 class ErroHttpException extends RuntimeException {
     private final int status;
 

@@ -1,4 +1,4 @@
-// Arquivo principal: junta a API, o player e a tela
+// Arquivo principal do app
 
 import * as api from "./api.js";
 import * as player from "./player.js";
@@ -14,15 +14,15 @@ const fonte = document.querySelector("#fonte");
 const filtros = document.querySelectorAll(".filtro");
 const filtroInicial = document.querySelector('.filtro[data-busca="lo-fi"]');
 
-// O que a lista mostra agora (sem termo, são as curtidas)
-let consulta; // { titulo, termo }
+// O que a lista mostra agora
+let consulta;
 let musicas = [];
 let listaPronta = false;
 let buscaAtual = new AbortController();
 
-// Ids das músicas curtidas
+// Músicas curtidas
 const curtidas = new Set();
-const pendentes = new Set(); // ainda salvando
+const pendentes = new Set(); // curtidas sendo salvas
 
 iniciarTemas();
 iniciarFonte();
@@ -100,7 +100,7 @@ async function carregar(novaConsulta) {
     falha = erro;
   }
 
-  // Outra busca começou: ignora esta
+  // Ignora uma busca antiga
   if (estaBusca.signal.aborted) {
     return;
   }
@@ -184,7 +184,7 @@ function tocarComEspaco(evento) {
 
 // Curtidas
 
-// Muda na hora e desfaz se der erro
+// Curtir e descurtir
 async function alternarCurtida(musica) {
   if (pendentes.has(musica.id)) {
     return;

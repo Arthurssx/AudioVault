@@ -38,7 +38,7 @@ async function pedir(caminho, opcoes) {
   return dados;
 }
 
-// Devolve null quando a resposta não tem JSON
+// Lê o JSON da resposta
 async function lerJson(resposta) {
   try {
     return await resposta.json();
@@ -47,7 +47,7 @@ async function lerJson(resposta) {
   }
 }
 
-// Só deixa passar links https
+// Só aceita links seguros
 function limparEnderecos(musica) {
   return {
     ...musica,

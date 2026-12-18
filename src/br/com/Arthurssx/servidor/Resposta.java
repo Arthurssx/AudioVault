@@ -7,7 +7,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
-// Monta as respostas do servidor
+// Respostas do servidor
 class Resposta {
     private static final Gson GSON = new Gson();
 
@@ -26,7 +26,6 @@ class Resposta {
 
     static void enviar(HttpExchange troca, int status, String tipo, byte[] corpo) throws IOException {
         troca.getResponseHeaders().set("Content-Type", tipo);
-        // -1 quer dizer "sem corpo"
         if (troca.getRequestMethod().equals("HEAD")) {
             troca.getResponseHeaders().set("Content-Length", String.valueOf(corpo.length));
             troca.sendResponseHeaders(status, -1);

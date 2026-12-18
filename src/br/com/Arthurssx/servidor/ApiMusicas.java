@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-// Rotas que a página usa: buscar e curtir
+// Rotas da API
 class ApiMusicas {
     private static final String CAMINHO_CURTIDA = "/api/curtidas/";
     private static final int TAMANHO_MAXIMO_DA_BUSCA = 100;
@@ -97,7 +97,7 @@ class ApiMusicas {
         return busca;
     }
 
-    // Pega um valor depois do "?" do endereço
+    // Lê um parâmetro do endereço
     private String lerParametro(HttpExchange troca, String nome) {
         String parametros = troca.getRequestURI().getRawQuery();
         if (parametros != null) {
