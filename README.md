@@ -2,9 +2,7 @@
 
 ![Tela do AudioVault tocando Exagerado, do Cazuza](print.webp)
 
-Uma vitrola no navegador. Você busca uma música, ela vai para o disco, o braço desce e o som começa.
-
-O projeto nasceu como um desafio do curso de Java da Alura: uma simulação no console com músicas e podcasts para treinar herança e polimorfismo. Depois eu quis transformar em algo que desse para usar de verdade, e ele virou este app web com back-end em Java.
+O projeto nasceu como um desafio do curso de Java da Alura: uma simulação no console com músicas para treinar herança e polimorfismo. Depois eu quis transformar em algo que desse para usar de verdade, e ele virou este app web com back-end em Java.
 
 ## O que dá para fazer
 
@@ -21,8 +19,6 @@ O projeto nasceu como um desafio do curso de Java da Alura: uma simulação no c
 - **Java 25**, com o servidor HTTP e o `HttpClient` que já vêm no JDK
 - **Gson**, para ler e escrever JSON
 - **HTML, CSS e JavaScript** puros na página
-
-Não usei framework de propósito: queria entender o que acontece em cada requisição antes de estudar Spring.
 
 ## Como funciona
 
@@ -94,7 +90,6 @@ dados/          curtidas salvas (criada pelo app, fora do Git)
 
 - Playlists
 - Tocar músicas que estão salvas no computador
-- Refazer o back-end com Spring Boot quando chegar nessa parte do curso
 
 ## Créditos
 
